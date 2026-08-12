@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Foundry Goods{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="{{ url_for('shop.index') }}" class="brand" style="text-decoration:none;">
+        <span class="brand-mark">&#9670;</span> Foundry Goods
+      </a>
+      <nav class="main-nav">
+        <a href="{{ url_for('shop.index') }}">Shop</a>
+        <a href="{{ url_for('shop.view_cart') }}" class="cart-link">
+          Cart
+          {% if cart_item_count %}<span class="cart-badge">{{ cart_item_count }}</span>{% endif %}
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    Foundry Goods &mdash; a demo store built with Flask &amp; SQLAlchemy. Not a real shop; nothing is actually shipped.
+    <br>
+    <a href="{{ url_for('admin.login') }}">Admin</a>
+  </footer>
+</body>
+</html>

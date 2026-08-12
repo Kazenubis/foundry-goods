@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Foundry Goods &mdash; well-made everyday goods{% endblock %}
+
+{% block content %}
+  <div class="ledger-hero">
+    <div class="entry-no">Ledger No. 001 &mdash; est. this catalog</div>
+    <h1>Goods worth keeping a record of.</h1>
+    <p>Everyday things, made to last and priced plainly &mdash; browse by category or the full shelf below.</p>
+  </div>
+
+  <div class="category-rail">
+    <a href="{{ url_for('shop.index') }}" class="category-pill {% if not active_category %}active{% endif %}">All goods</a>
+    {% for category in categories %}
+      <a href="{{ url_for('shop.index', category=category.slug) }}"
+         class="category-pill {% if active_category and active_category.id == category.id %}active{% endif %}">
+        {{ category.name }}
+      </a>
+    {% endfor %}
+  </div>
+
+  {% if products %}
+    <div class="product-grid">
+      {% for product in products %}
+        <div class="product-card">
+          <div class="product-thumb">
+            <img src="{{ product.image_url }}" alt="{{ product.name }}" loading="lazy">
+          </div>
+          <div class="ticket-perforation"></div>
+          <div class="product-body">
+            <span class="stamp-price mono">${{ "%.2f"|format(product.price) }}</span>
+            <span class="product-sku">SKU-{{ "%04d"|format(product.id) }}</span>
+            <span class="product-category-label">{{ product.category.name }}</span>
+            <span class="product-name"><a href="{{ url_for('shop.product_detail', slug=product.slug) }}">{{ product.name }}</a></span>
+            {% if not product.in_stock %}
+              <span class="stock-badge">&#9679; Sold out</span>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>Nothing here yet</h2>
+      <p>No products in this category right now.</p>
+    </div>
+  {% endif %}
+{% endblock %}

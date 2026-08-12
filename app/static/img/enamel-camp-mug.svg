@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#E6E9DE"/>
+  <circle cx="200" cy="118" r="66" fill="none" stroke="#3C5943" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="200" cy="118" r="70" fill="none" stroke="#3C5943" stroke-width="1" opacity="0.25"/>
+  
+        <path d="M 200 160 L 200 84" stroke="#3C5943" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 200 108 Q 170 94 166 72 Q 194 76 200 108 Z" stroke="#3C5943" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 200 128 Q 230 114 234 92 Q 206 96 200 128 Z" stroke="#3C5943" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        
+  <text x="200" y="208" text-anchor="middle" font-family="Georgia, serif" font-weight="600" font-size="16" fill="#241F1C">Enamel Camp Mug</text>
+
+  <text x="200" y="272" text-anchor="middle" font-family="Consolas, monospace" font-size="9" letter-spacing="2.5" fill="#3C5943">FOUNDRY GOODS</text>
+</svg>

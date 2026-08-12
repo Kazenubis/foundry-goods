@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Order confirmed &mdash; Foundry Goods{% endblock %}
+
+{% block content %}
+  <div class="confirmation-stamp">Order confirmed</div>
+
+  <h1>Thanks, {{ order.customer_name.split(" ")[0] }}.</h1>
+  <p>Your order <strong class="mono">{{ order.order_number }}</strong> has been placed. A confirmation would normally be sent to <strong>{{ order.customer_email }}</strong>.</p>
+
+  <div class="order-summary-box" style="max-width: 480px;">
+    <h3 style="margin-top:0;">{{ order.order_number }}</h3>
+    {% for item in order.items %}
+      <div class="order-line">
+        <span>{{ item.product_name }} &times; {{ item.quantity }}</span>
+        <span class="mono">${{ "%.2f"|format(item.line_total) }}</span>
+      </div>
+    {% endfor %}
+    <div class="total-row">
+      <span>Total</span>
+      <span class="mono">${{ "%.2f"|format(order.total) }}</span>
+    </div>
+    <p style="font-size: 0.85rem; color: var(--ink-muted); margin-bottom:0;">Shipping to: {{ order.shipping_address }}</p>
+  </div>
+
+  <p style="margin-top: 24px;"><a href="{{ url_for('shop.index') }}">&larr; Continue browsing</a></p>
+{% endblock %}

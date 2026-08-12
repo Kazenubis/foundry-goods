@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Your cart &mdash; Foundry Goods{% endblock %}
+
+{% block content %}
+  <h1>Your cart</h1>
+
+  {% if contents %}
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Line total</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in contents %}
+          <tr>
+            <td>
+              <a href="{{ url_for('shop.product_detail', slug=item.product.slug) }}">{{ item.product.name }}</a>
+            </td>
+            <td class="mono">${{ "%.2f"|format(item.product.price) }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('shop.update_cart', product_id=item.product.id) }}" style="display:flex; gap:8px; align-items:center;">
+                <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" class="qty-input">
+                <button type="submit" class="btn btn-secondary btn-small">Update</button>
+              </form>
+            </td>
+            <td class="mono">${{ "%.2f"|format(item.line_total) }}</td>
+            <td>
+              <form method="POST" action="{{ url_for('shop.remove_from_cart', product_id=item.product.id) }}">
+                <button type="submit" class="btn btn-danger btn-small">Remove</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <div class="total-row">
+        <span>Total</span>
+        <span class="mono">${{ "%.2f"|format(total) }}</span>
+      </div>
+      <a href="{{ url_for('shop.checkout') }}" class="btn btn-primary btn-block">Checkout</a>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h2>Your cart is empty</h2>
+      <p><a href="{{ url_for('shop.index') }}">Browse the shop</a> to add something.</p>
+    </div>
+  {% endif %}
+{% endblock %}

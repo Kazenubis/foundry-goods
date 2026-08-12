@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#EFE6D6"/>
+  <circle cx="200" cy="118" r="66" fill="none" stroke="#B8842E" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="200" cy="118" r="70" fill="none" stroke="#B8842E" stroke-width="1" opacity="0.25"/>
+  
+        <line x1="170" y1="88" x2="230" y2="148" stroke="#B8842E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="168" cy="86" r="9" stroke="#B8842E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="230" y1="88" x2="170" y2="148" stroke="#B8842E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M 222 80 L 238 96 L 230 104 L 214 88 Z" stroke="#B8842E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        
+  <text x="200" y="197" text-anchor="middle" font-family="Georgia, serif" font-weight="600" font-size="16" fill="#241F1C">Combination</text>
+<text x="200" y="219" text-anchor="middle" font-family="Georgia, serif" font-weight="600" font-size="16" fill="#241F1C">Wrench Set</text>
+
+  <text x="200" y="272" text-anchor="middle" font-family="Consolas, monospace" font-size="9" letter-spacing="2.5" fill="#B8842E">FOUNDRY GOODS</text>
+</svg>

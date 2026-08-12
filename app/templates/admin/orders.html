@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Orders &mdash; Foundry Goods{% endblock %}
+
+{% block content %}
+  <div class="admin-shell">
+    <div class="admin-header-bar">
+      <h1 style="margin:0;">Orders</h1>
+      <a href="{{ url_for('admin.dashboard') }}" class="btn btn-secondary">&larr; Products</a>
+    </div>
+
+    {% if orders %}
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Placed</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr>
+              <td class="mono">{{ order.order_number }}</td>
+              <td>{{ order.customer_name }} &mdash; {{ order.customer_email }}</td>
+              <td>{{ order.created_at.strftime('%b %d, %Y %H:%M') }}</td>
+              <td class="mono">${{ "%.2f"|format(order.total) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state">
+        <h2>No orders yet</h2>
+        <p>Orders will show up here once a customer checks out.</p>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
